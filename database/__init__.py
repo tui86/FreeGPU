@@ -1,0 +1,1 @@
+"""Các thành phần cấu hình và model cơ sở dữ liệu."""

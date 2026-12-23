@@ -1,0 +1,1 @@
+"""Các thành phần quản lý và giao tiếp backend."""
