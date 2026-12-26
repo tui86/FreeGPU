@@ -660,22 +660,165 @@ Returns:
             Chỉ đọc: False 
 ## Tên file: freeGPU/core/lifecycle/validator.py 
 
-            Mô tả file: Kiểm tra Job có đủ điều kiện để thực thi hay không. 
+            Mô tả file: Kiểm tra tính hợp lệ của job trước khi đưa vào quá trình thực thi.
 
-            Các class trong file: ['ValidationResult'] 
+Module này xác thực metadata của job, file cấu hình YAML, schema cấu hình,
+notebook Jupyter và các đường dẫn input/output nằm trong workspace được phép. 
+
+            Các class trong file: ['ValidationResult', 'Validator'] 
 
             Các hàm lẻ trong file: [] 
 
             Chỉ đọc: False 
 ### Tên Lớp: ValidationResult 
 
-            Mô tả lớp: Kết quả kiểm tra tính hợp lệ của một job. 
+            Mô tả lớp: Lưu các lỗi và cảnh báo phát hiện khi kiểm tra một job.
+
+Attributes:
+    errors: Danh sách các lỗi khiến job không hợp lệ.
+    warnings: Danh sách các cảnh báo không chặn quá trình thực thi. 
 
             Các lớp được lớp này thừa kế: [] 
 
-            Các hàm trong lớp này: [] 
+            Các hàm trong lớp này: ['is_valid'] 
 
             Chỉ đọc: False 
+#### Tên hàm: is_valid 
+
+                Decorator: ['property'] 
+
+                Mô tả hàm: Cho biết job có hợp lệ hay không. 
+
+                Chỉ đọc: False 
+### Tên Lớp: Validator 
+
+            Mô tả lớp: Kiểm tra job và các tài nguyên liên quan trong một workspace. 
+
+            Các lớp được lớp này thừa kế: [] 
+
+            Các hàm trong lớp này: ['__init__', '_resolve_workspace_path', '_validate_job_metadata', '_validate_config_file', '_validate_config_schema', '_validate_notebook', '_validate_inputs', '_validate_outputs', 'validate'] 
+
+            Chỉ đọc: False 
+#### Tên hàm: __init__ 
+
+                Decorator: [] 
+
+                Mô tả hàm: Khởi tạo validator với thư mục workspace làm giới hạn đường dẫn.
+
+Args:
+    workspace_root: Đường dẫn đến thư mục workspace hiện hữu.
+
+Raises:
+    TypeError: Khi workspace_root không phải chuỗi.
+    ValueError: Khi workspace_root rỗng hoặc không phải thư mục hiện hữu. 
+
+                Chỉ đọc: False 
+#### Tên hàm: _resolve_workspace_path 
+
+                Decorator: [] 
+
+                Mô tả hàm: Chuẩn hóa một đường dẫn và đảm bảo nó nằm trong workspace.
+
+Args:
+    raw_path: Đường dẫn tuyệt đối hoặc tương đối cần kiểm tra.
+
+Returns:
+    Đường dẫn tuyệt đối đã chuẩn hóa khi hợp lệ; ngược lại trả về None. 
+
+                Chỉ đọc: False 
+#### Tên hàm: _validate_job_metadata 
+
+                Decorator: [] 
+
+                Mô tả hàm: Kiểm tra loại và các trường metadata bắt buộc của job.
+
+Args:
+    job: Job cần kiểm tra.
+
+Returns:
+    Danh sách các lỗi metadata phát hiện được. 
+
+                Chỉ đọc: False 
+#### Tên hàm: _validate_config_file 
+
+                Decorator: [] 
+
+                Mô tả hàm: Đọc và parse file cấu hình YAML từ workspace.
+
+Args:
+    config_path: Đường dẫn đến file cấu hình YAML.
+
+Returns:
+    Dữ liệu YAML dạng dictionary cùng danh sách lỗi; dữ liệu là None nếu
+    file không thể đọc hoặc nội dung không hợp lệ. 
+
+                Chỉ đọc: False 
+#### Tên hàm: _validate_config_schema 
+
+                Decorator: [] 
+
+                Mô tả hàm: Kiểm tra cấu trúc và kiểu dữ liệu của cấu hình job.
+
+Args:
+    config: Dữ liệu cấu hình đã được parse từ YAML.
+
+Returns:
+    Danh sách các lỗi schema phát hiện được. 
+
+                Chỉ đọc: False 
+#### Tên hàm: _validate_notebook 
+
+                Decorator: [] 
+
+                Mô tả hàm: Kiểm tra file notebook Jupyter và cấu trúc tối thiểu của nó.
+
+Args:
+    notebook_path: Đường dẫn đến file .ipynb trong workspace.
+
+Returns:
+    Danh sách các lỗi notebook phát hiện được. 
+
+                Chỉ đọc: False 
+#### Tên hàm: _validate_inputs 
+
+                Decorator: [] 
+
+                Mô tả hàm: Kiểm tra danh sách các file input của job.
+
+Args:
+    inputs: Danh sách đường dẫn input trong workspace.
+
+Returns:
+    Danh sách các lỗi input phát hiện được. 
+
+                Chỉ đọc: False 
+#### Tên hàm: _validate_outputs 
+
+                Decorator: [] 
+
+                Mô tả hàm: Kiểm tra đường dẫn thư mục output của job.
+
+Args:
+    output_directory: Đường dẫn thư mục output trong workspace.
+
+Returns:
+    Danh sách các lỗi output phát hiện được. 
+
+                Chỉ đọc: False 
+#### Tên hàm: validate 
+
+                Decorator: [] 
+
+                Mô tả hàm: Chạy toàn bộ quy trình kiểm tra cho một job.
+
+Args:
+    job: Job cần xác thực.
+
+Returns:
+    Kết quả chứa các lỗi phát hiện trong metadata, cấu hình, notebook,
+    input và output của job. 
+
+                Chỉ đọc: False 
 ## Tên file: freeGPU/core/lifecycle/__init__.py 
 
             Mô tả file: Các thành phần quản lý vòng đời job. 
