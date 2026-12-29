@@ -24,6 +24,7 @@ JOB_TRANSITIONS = {
         JobStatus.UNKNOWN,
         JobStatus.FAILED,
         JobStatus.CANCELLED,
+        JobStatus.RETRY_SCHEDULED
     },
 
     JobStatus.RUNNING: {
@@ -32,6 +33,7 @@ JOB_TRANSITIONS = {
         JobStatus.INTERRUPTED,
         JobStatus.UNKNOWN,
         JobStatus.CANCELLED,
+        JobStatus.RETRY_SCHEDULED,
     },
 
     JobStatus.UNKNOWN: {
@@ -46,6 +48,13 @@ JOB_TRANSITIONS = {
         JobStatus.QUEUED,
         JobStatus.FAILED,
         JobStatus.CANCELLED,
+        JobStatus.RETRY_SCHEDULED,
+    },
+
+    JobStatus.RETRY_SCHEDULED: {
+        JobStatus.FAILED,
+        JobStatus.CANCELLED,
+        JobStatus.QUEUED,
     },
 
     JobStatus.COMPLETED: {},

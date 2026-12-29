@@ -14,6 +14,7 @@ class JobStatus(str, Enum):
     COMPLETED = "COMPLETED"
     FAILED = "FAILED"
     CANCELLED = "CANCELLED"
+    RETRY_SCHEDULED = "RETRY_SCHEDULED"
 
 class AttemptStatus(str, Enum):
     '''Enumeration of possible attempt statuses.'''

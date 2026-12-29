@@ -644,20 +644,98 @@ Returns:
 
             Mô tả file: Chứa các quy tắc quyết định của hệ thống. 
 
-            Các class trong file: ['RetryDecision'] 
+            Các class trong file: ['RetryDecision', 'BackendSelectionDecision', 'RetryPolicy', 'BackendSelectionPolicy'] 
 
             Các hàm lẻ trong file: [] 
 
             Chỉ đọc: False 
 ### Tên Lớp: RetryDecision 
 
-            Mô tả lớp: Quyết định có nên thử lại và backend tiếp theo. 
+            Mô tả lớp: Quyết định có nên thử lại job và lý do tương ứng. 
 
             Các lớp được lớp này thừa kế: [] 
 
             Các hàm trong lớp này: [] 
 
             Chỉ đọc: False 
+### Tên Lớp: BackendSelectionDecision 
+
+            Mô tả lớp: Quyết định backend được chọn và lý do lựa chọn. 
+
+            Các lớp được lớp này thừa kế: [] 
+
+            Các hàm trong lớp này: [] 
+
+            Chỉ đọc: False 
+### Tên Lớp: RetryPolicy 
+
+            Mô tả lớp: Quy tắc quyết định có nên thử lại một job hay không. 
+
+            Các lớp được lớp này thừa kế: [] 
+
+            Các hàm trong lớp này: ['__init__', 'should_retry'] 
+
+            Chỉ đọc: False 
+#### Tên hàm: __init__ 
+
+                Decorator: [] 
+
+                Mô tả hàm: Khởi tạo chính sách retry.
+
+Args:
+    max_retries: Số lần retry tối đa, phải là số nguyên không âm.
+
+Raises:
+    TypeError: Nếu ``max_retries`` không phải số nguyên.
+    ValueError: Nếu ``max_retries`` là số âm. 
+
+                Chỉ đọc: False 
+#### Tên hàm: should_retry 
+
+                Decorator: [] 
+
+                Mô tả hàm: Xác định có nên retry job dựa trên trạng thái job và attempts.
+
+Args:
+    job: Job cần xem xét.
+    attempts: Danh sách các attempt đã xảy ra theo thứ tự thời gian.
+
+Returns:
+    Quyết định retry cùng lý do tương ứng.
+
+Raises:
+    TypeError: Nếu ``job`` không phải ``Job`` hoặc ``attempts`` không
+        phải danh sách ``JobAttempt`` hợp lệ. 
+
+                Chỉ đọc: False 
+### Tên Lớp: BackendSelectionPolicy 
+
+            Mô tả lớp: Quy tắc chọn backend phù hợp cho lần thực thi tiếp theo. 
+
+            Các lớp được lớp này thừa kế: [] 
+
+            Các hàm trong lớp này: ['select_backend'] 
+
+            Chỉ đọc: False 
+#### Tên hàm: select_backend 
+
+                Decorator: [] 
+
+                Mô tả hàm: Chọn backend từ danh sách các backend đủ điều kiện.
+
+Args:
+    eligible_backends: Danh sách backend đủ điều kiện.
+    previous_backend: Backend đã dùng ở lần thực thi trước.
+    preferred_backend: Backend được ưu tiên nếu có trong danh sách.
+
+Returns:
+    Quyết định backend được chọn cùng lý do lựa chọn.
+
+Raises:
+    TypeError: Nếu tham số không có kiểu dữ liệu hợp lệ.
+    ValueError: Nếu danh sách chứa backend trùng lặp. 
+
+                Chỉ đọc: False 
 ## Tên file: freeGPU/core/lifecycle/validator.py 
 
             Mô tả file: Kiểm tra tính hợp lệ của job trước khi đưa vào quá trình thực thi.
