@@ -1,5 +1,6 @@
 """Quản lý job, attempt và các sự kiện tương ứng trong cơ sở dữ liệu."""
 
+from backends.schemas import BackendType
 from database.models import Job, JobAttempt, JobEvent
 from database.connection import get_session
 from core.enums import JobStatus, AttemptStatus
@@ -239,4 +240,79 @@ class JobManager:
             else:
                 print("Can not find attempt")
                 return False
-            
+
+    def prepare_attempt(
+        self,
+        job_id: str,
+        backend: BackendType,
+        event_type: str,
+        message: str | None = None,
+    ) -> JobAttempt | None:
+        with get_session() as session:
+            job = session.get(Job, job_id)
+            if not job:
+                return None
+
+            if job.status != JobStatus.QUEUED:
+                return None
+
+            attempts = session.scalars(
+                select(JobAttempt).where(JobAttempt.job_id == job_id)
+            ).all()
+
+            active_statuses = {
+                AttemptStatus.PENDING,
+                AttemptStatus.SUBMITTING,
+                AttemptStatus.RUNNING,
+                AttemptStatus.UNKNOWN,
+            }
+
+            if any(attempt.status in active_statuses for attempt in attempts):
+                return None
+
+            if not can_transition(
+                JobStatus(job.status),
+                JobStatus.SUBMITTING,
+                JOB_TRANSITIONS,
+            ):
+                return None
+
+            if not can_transition(
+                AttemptStatus.PENDING,
+                AttemptStatus.SUBMITTING,
+                ATTEMPT_TRANSITIONS,
+            ):
+                return None
+
+            new_attempt = JobAttempt(
+                id=str(uuid.uuid4()),
+                job_id=job_id,
+                backend=backend,
+                session_id=None,
+                status=AttemptStatus.PENDING,
+                started_at=None,
+                ended_at=None,
+            )
+
+            session.add(new_attempt)
+            new_attempt.status = AttemptStatus.SUBMITTING
+
+            job.status = JobStatus.SUBMITTING
+
+            attempt_event = JobEvent(
+                id=str(uuid.uuid4()),
+                job_id=job_id,
+                event_type="ATTEMPT_SUBMITTING",
+                message=message,
+            )
+
+            job_event = JobEvent(
+                id=str(uuid.uuid4()),
+                job_id=job_id,
+                event_type=event_type,
+                message=message,
+            )
+
+            session.add_all([attempt_event, job_event])
+
+        return new_attempt

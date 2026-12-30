@@ -129,3 +129,11 @@ class BackendManager:
         backend_adapter = self.get_backend(backend_name)
         cancellation_result = backend_adapter.cancel(backend_job_id, session_id)
         return cancellation_result
+
+    def get_registered_backends(self) -> list[BackendType]:
+        """Lấy danh sách các backend đã đăng ký.
+
+        Returns:
+            list[BackendType]: Danh sách backend đã đăng ký.
+        """
+        return list(self._backends.keys())

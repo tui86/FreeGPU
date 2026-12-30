@@ -193,7 +193,7 @@ Returns:
 
             Các lớp được lớp này thừa kế: [] 
 
-            Các hàm trong lớp này: ['__init__', 'register_backend', 'get_backend', 'submit', 'get_status', 'cancel'] 
+            Các hàm trong lớp này: ['__init__', 'register_backend', 'get_backend', 'submit', 'get_status', 'cancel', 'get_registered_backends'] 
 
             Chỉ đọc: False 
 #### Tên hàm: __init__ 
@@ -277,6 +277,16 @@ Args:
 
 Returns:
     CancellationResult: Kết quả yêu cầu hủy. 
+
+                Chỉ đọc: False 
+#### Tên hàm: get_registered_backends 
+
+                Decorator: [] 
+
+                Mô tả hàm: Lấy danh sách các backend đã đăng ký.
+
+Returns:
+    list[BackendType]: Danh sách backend đã đăng ký. 
 
                 Chỉ đọc: False 
 ## Tên file: freeGPU/backends/schemas.py 
@@ -424,7 +434,7 @@ Returns:
 
             Các lớp được lớp này thừa kế: [] 
 
-            Các hàm trong lớp này: ['__init__', 'create_job', 'get_job', 'get_all_jobs', 'delete_job', 'get_job_attempts', 'add_event', 'get_job_events', 'transition_job', 'transition_attempt', 'start_attempt', 'finish_attempt'] 
+            Các hàm trong lớp này: ['__init__', 'create_job', 'get_job', 'get_all_jobs', 'delete_job', 'get_job_attempts', 'add_event', 'get_job_events', 'transition_job', 'transition_attempt', 'start_attempt', 'finish_attempt', 'prepare_attempt'] 
 
             Chỉ đọc: False 
 #### Tên hàm: __init__ 
@@ -582,6 +592,13 @@ Returns:
     JobAttempt: The updated attempt object if the transition was successful, otherwise False. 
 
                 Chỉ đọc: False 
+#### Tên hàm: prepare_attempt 
+
+                Decorator: [] 
+
+                Mô tả hàm: None 
+
+                Chỉ đọc: False 
 ## Tên file: freeGPU/core/state_machine.py 
 
             Mô tả file: Định nghĩa các chuyển trạng thái hợp lệ và kiểm tra chuyển trạng thái. 
@@ -635,11 +652,62 @@ Returns:
 
             Mô tả file: Điều phối vòng đời job và attempt. 
 
-            Các class trong file: [] 
+            Các class trong file: ['Orchestrator'] 
 
             Các hàm lẻ trong file: [] 
 
             Chỉ đọc: False 
+### Tên Lớp: Orchestrator 
+
+            Mô tả lớp: None 
+
+            Các lớp được lớp này thừa kế: [] 
+
+            Các hàm trong lớp này: ['__init__', '_evaluate_retry', '_select_backend', '_submit_attempt', '_handle_submission_result', 'orchestrate'] 
+
+            Chỉ đọc: False 
+#### Tên hàm: __init__ 
+
+                Decorator: [] 
+
+                Mô tả hàm: None 
+
+                Chỉ đọc: False 
+#### Tên hàm: _evaluate_retry 
+
+                Decorator: [] 
+
+                Mô tả hàm: None 
+
+                Chỉ đọc: False 
+#### Tên hàm: _select_backend 
+
+                Decorator: [] 
+
+                Mô tả hàm: None 
+
+                Chỉ đọc: False 
+#### Tên hàm: _submit_attempt 
+
+                Decorator: [] 
+
+                Mô tả hàm: None 
+
+                Chỉ đọc: False 
+#### Tên hàm: _handle_submission_result 
+
+                Decorator: [] 
+
+                Mô tả hàm: None 
+
+                Chỉ đọc: False 
+#### Tên hàm: orchestrate 
+
+                Decorator: [] 
+
+                Mô tả hàm: None 
+
+                Chỉ đọc: False 
 ## Tên file: freeGPU/core/lifecycle/policies.py 
 
             Mô tả file: Chứa các quy tắc quyết định của hệ thống. 

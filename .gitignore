@@ -228,4 +228,5 @@ __marimo__/
 
 #Test
 tests/
+tests/*
 *.ini
